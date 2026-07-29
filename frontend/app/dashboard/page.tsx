@@ -137,7 +137,8 @@ export default function Dashboard() {
       setFetchLoading(true);
       const url = isInstructor
         ? `${process.env.NEXT_PUBLIC_API_URL}/courses/my`
-        : `${process.env.NEXT_PUBLIC_API_URL}/courses`;
+        // : `${process.env.NEXT_PUBLIC_API_URL}/courses`;
+        : `${process.env.NEXT_PUBLIC_API_URL}/courses/`;
       const res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -158,7 +159,8 @@ export default function Dashboard() {
 
     try {
       setCreating(true);
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/courses`, {
+      // const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/courses`, {
+       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/courses/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
